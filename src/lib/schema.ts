@@ -31,7 +31,7 @@ export const personSchema = {
   image: `${SITE_URL}/headshot.jpg`,
   jobTitle: "Postdoctoral Associate, AI for Science",
   description:
-    "AI for science researcher and builder. Postdoctoral Associate at Yale University (Ph.D., Computational Biology & Bioinformatics, USC) working on foundation models and generative modeling, cancer genomics and scientific AI agents; founder who has shipped AI products (RallyAI, Doover) to the App Store.",
+    "Xinyu Guo is a Postdoctoral Associate at Yale University and an AI-native developer. He studies genomic foundation models and AI agents for research, and develops open-source tools and creative software.",
   hasOccupation: [
     {
       "@type": "Occupation",

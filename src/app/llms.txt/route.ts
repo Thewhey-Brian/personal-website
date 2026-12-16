@@ -25,7 +25,7 @@ export function GET() {
 
   const body = `# Xinyu (Brian) Guo
 
-> AI for science researcher and builder. Postdoctoral Associate at Yale University (advisor: Dr. Lucila Ohno-Machado) working on foundation models, generative modeling and scientific AI agents. Ph.D. in Computational Biology & Bioinformatics, University of Southern California (2026). Founder who has shipped AI products end to end to the App Store.
+> Xinyu Guo is a Postdoctoral Associate at Yale University working with Dr. Lucila Ohno-Machado on foundation models, generative modeling, and scientific AI agents. He earned his Ph.D. in Computational Biology and Bioinformatics at USC in 2026. As an AI-native developer and founder, he creates research tools, open-source software, and interactive products.
 
 Name: Xinyu Guo (also Brian Guo; 郭昕育)
 Current role: Postdoctoral Associate, Yale University, New Haven, CT (Sep 2026 – present)
@@ -42,7 +42,7 @@ CV (PDF): ${SITE_URL}/cv.pdf
 - Cancer genomics and precision oncology: variant-effect prediction (SNV, SV, fusion), FFPE artifact modeling, digital pathology multiple-instance learning
 - Single-cell and spatial transcriptomics; self-supervised and contrastive learning; GNNs; state-space models
 - LLM training from scratch (pretraining, SFT, RL) with distributed PyTorch
-- Shipping: Swift/SwiftUI and Core ML on-device inference, Next.js/TypeScript, FastAPI, AWS (SageMaker, Bedrock, ECS), App Store launches
+- Software development: Swift/SwiftUI and Core ML on-device inference, Next.js/TypeScript, FastAPI, AWS (SageMaker, Bedrock, ECS), App Store launches
 
 ## Shipped products
 

@@ -425,7 +425,7 @@ export function CareerTracks({
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-24">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <h2 id="tracks-title" className="text-3xl md:text-5xl">
-            {zh ? "职业轨迹" : "Career tracks"}
+            {zh ? "我的经历" : "Career timeline"}
           </h2>
           <span className="hidden font-mono text-xs text-muted-foreground md:block">
             chr<span className="text-signal">XG</span>:{AXIS_START}–
@@ -731,8 +731,8 @@ export function CareerTracks({
         </div>
         <p className="mt-4 hidden text-sm text-muted-foreground md:block">
           {zh
-            ? "悬停或用 Tab 键查看每一段；点击打开详情。"
-            : "Hover or tab through a feature to inspect it; click to open."}
+            ? "将鼠标移到时间轴上或按 Tab 键预览，点击查看详情。"
+            : "Hover or use Tab to preview an entry. Select it to read more."}
         </p>
       </div>
     </section>

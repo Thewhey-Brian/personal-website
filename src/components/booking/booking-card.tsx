@@ -14,8 +14,8 @@ export function BookingCard({ locale = "en" }: { locale?: "en" | "zh" }) {
         </p>
         <p className="mt-1 text-[15px] text-muted-foreground">
           {zh
-            ? "在我的日历上直接选一个时间，会自动换算成你的时区。"
-            : "Pick a time on my calendar. Times show in your own time zone."}
+            ? "请选择方便的时间，日历会按你所在的时区显示。"
+            : "Choose a time that works for you. The calendar uses your local time zone."}
         </p>
       </div>
       <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 import { ogMeta } from "@/lib/og";
+import { getMessages } from "@/i18n/messages";
 
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Xinyu (Brian) Guo: AI for science researcher at Yale, USC Ph.D., and builder of shipped AI products. Background, research areas, technical stack, experience and education.",
+    "Meet Xinyu Guo, a postdoctoral researcher at Yale and AI-native developer. Read about his work in genomics, open-source software, and creative technology.",
   alternates: {
     canonical: "https://www.xinyuguo.com/about",
     languages: {
@@ -18,18 +19,13 @@ export const metadata: Metadata = {
       "x-default": "https://www.xinyuguo.com/about",
     },
   },
-  openGraph: { images: ogMeta({ title: "About", kicker: "About", sub: "AI for science researcher at Yale, USC Ph.D., builder of shipped AI products" }).images },
-  twitter: ogMeta({ title: "About", kicker: "About", sub: "AI for science researcher at Yale, USC Ph.D., builder of shipped AI products" }).twitter,
+  openGraph: { images: ogMeta({ title: "Xinyu Guo", kicker: "About", sub: "AI researcher at Yale and AI-native developer" }).images },
+  twitter: ogMeta({ title: "Xinyu Guo", kicker: "About", sub: "AI researcher at Yale and AI-native developer" }).twitter,
 };
 
-const GLANCE: [string, string][] = [
-  ["Now", "Postdoctoral Associate, Yale University · AI for science"],
-  ["Focus", "Biological & genomic foundation models · scientific AI agents"],
-  ["Training", "Ph.D. USC 2026 · M.S. Johns Hopkins · B.A. WashU"],
-  ["Industry", "Abbott Cancer Diagnostics, genomic AI (2026)"],
-  ["Shipped", "RallyAI and Doover, solo-built iOS apps on the App Store"],
-  ["Open to", "AI labs · biotech · founders and investors in AI × bio"],
-];
+const about = getMessages("en").about;
+const GLANCE = about.glanceList;
+const projectLinks = new Map([["hotedit", "/projects/hotedit"], ["RallyAI", "/projects/rallyai"], ["Doover", "/projects/doover"]]);
 
 const RESEARCH_AREAS = [
   "Biological & genomic foundation models",
@@ -147,11 +143,11 @@ export default function AboutPage() {
 
             <h1 className="mt-6 text-2xl">郭昕育 Xinyu Guo</h1>
             <p className="mt-1 text-[15px] text-muted-foreground">
-              AI researcher · builder · founder
+              {about.role}
             </p>
             <p className="mt-3 flex items-center gap-2 font-mono text-xs text-muted-foreground">
               <MapPin className="h-3.5 w-3.5" />
-              New Haven, CT
+              {about.location}
             </p>
 
             <Link
@@ -182,30 +178,14 @@ export default function AboutPage() {
 
           <Reveal>
             <section>
-              <h2 className="text-3xl">Background</h2>
+              <h2 className="text-3xl">{about.background}</h2>
               <div className="mt-5 space-y-5 text-[1.0625rem] leading-[1.7] text-muted-foreground">
-                <p>
-                  I work on AI for science: foundation models that read DNA,
-                  RNA and single-cell data, and the agents that let scientists
-                  use them responsibly. I am a Postdoctoral Associate at Yale
-                  with Dr. Lucila Ohno-Machado, after a Ph.D. in Computational
-                  Biology &amp; Bioinformatics at USC and a summer at Abbott
-                  Cancer Diagnostics evaluating genomic foundation models on
-                  real tumor cohorts.
-                </p>
-                <p>
-                  I also like shipping. I have taken two AI products from idea
-                  to the App Store, <Link href="/projects/rallyai" className="text-foreground underline underline-offset-4 decoration-border hover:decoration-signal">RallyAI</Link> for
-                  tennis and <Link href="/projects/doover" className="text-foreground underline underline-offset-4 decoration-border hover:decoration-signal">Doover</Link> for
-                  photo editing, doing the modeling, the app and the launch
-                  myself. Research taught me to be careful with claims; building
-                  taught me to be fast with everything else. I try to bring both
-                  to every team I work with.
-                </p>
-                <p>
-                  Outside work I am usually behind a camera, chasing moments
-                  that say something about the people in them.
-                </p>
+                {about.bio.map(paragraph => (
+                  <p key={paragraph}>{paragraph.split(/\b(hotedit|RallyAI|Doover)\b/).map((part, i) => {
+                    const href = projectLinks.get(part);
+                    return href ? <Link key={i} href={href} className="text-foreground underline underline-offset-4 decoration-border hover:decoration-signal">{part}</Link> : part;
+                  })}</p>
+                ))}
               </div>
             </section>
           </Reveal>
@@ -228,7 +208,7 @@ export default function AboutPage() {
 
           <Reveal>
             <section>
-              <span className="label-mono">Technical</span>
+              <span className="label-mono">{about.technical}</span>
               <div className="mt-5 flex flex-wrap gap-2">
                 {TECHNICAL_SKILLS.map((skill) => (
                   <span

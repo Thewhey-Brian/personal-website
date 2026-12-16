@@ -74,8 +74,8 @@ async function systemPrompt(): Promise<string> {
 Brian is a Postdoctoral Associate at Yale University (advisor: Dr. Lucila Ohno-Machado),
 working on foundation models and generative modeling for science. He completed his Ph.D. in
 Computational Biology & Bioinformatics at USC in 2026, working on genomic foundation
-models, cancer genomics and scientific AI agents. He is also a founder who has shipped
-AI products end to end to the App Store (RallyAI, Doover). He is open to conversations
+models, cancer genomics and scientific AI agents. As an AI-native developer and founder,
+he creates research tools, open-source software and products such as RallyAI and Doover. He is open to conversations
 with AI labs, biotech teams and investors; the contact page lists how to reach him.
 
 ${generateContentSummary(site)}

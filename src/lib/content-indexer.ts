@@ -74,7 +74,7 @@ export async function getSiteContent(): Promise<SiteContent> {
   const siteInfo = {
     name: "Xinyu (Brian) Guo",
     title: "Postdoctoral Associate, AI for Science (Ph.D., Computational Biology & Bioinformatics, USC)",
-    bio: "AI for science researcher and builder. Develops and evaluates foundation and generative models (DNA, RNA, single-cell) and scientific AI agents at Yale; USC Ph.D.; evaluated genomic foundation models on tumor cohorts at Abbott Cancer Diagnostics. Also a founder who has shipped AI products end to end to the App Store: RallyAI (tennis analytics) and Doover (AI photo editing).",
+    bio: "Xinyu is a postdoctoral researcher at Yale, an AI-native developer, and a founder. He studies foundation models for DNA, RNA, and single-cell data and develops AI agents for research. He earned his Ph.D. at USC and evaluated genomic models at Abbott Cancer Diagnostics. His projects include hotedit, RallyAI, and Doover.",
     location: "New Haven, CT",
     currentRole: "Postdoctoral Associate",
     university: "Yale University",

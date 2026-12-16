@@ -41,7 +41,7 @@ export function Hero({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
       <ParticleNetwork className="-z-20 [mask-image:linear-gradient(to_bottom,transparent,#0007_25%,#0007_75%,transparent)]" />
       <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl content-center px-5 py-7 sm:px-6 md:grid-cols-2 md:pt-10 md:pb-12">
         <div>
-          <p data-detail className="mb-4 text-base font-medium tracking-tight text-signal md:mb-6 md:text-lg">{zh ? "从研究到应用" : "From research to application"}</p>
+          <p data-detail className="mb-4 text-base font-medium tracking-tight text-signal md:mb-6 md:text-lg">{t.eyebrow}</p>
           <h1 aria-label={t.name} className="flex flex-wrap gap-x-[.21em] text-[min(16vw,6.8rem)] leading-[.96] tracking-[-.045em] md:flex-col md:text-[min(12vw,18svh,10rem)]">
             {t.name.split(" ").map(word => (
               <span key={word} aria-hidden="true" className="-mb-[.13em] overflow-clip">
@@ -58,14 +58,14 @@ export function Hero({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
         <Sculpture caption={caption} roles={t.roles} zh={zh} />
         <div className="md:col-start-1">
           <p data-detail className="mt-2 max-w-[28rem] text-base leading-relaxed text-pretty text-muted-foreground md:mt-4 lg:text-lg">
-            {zh ? "我研究 AI 如何读懂基因组，也开发帮助人们练习网球和创作影像的应用。" : "I study how AI reads genomes and build apps for tennis coaching and photography."}
+            {t.intro}
           </p>
           <div data-detail className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold md:mt-7 md:gap-x-6">
             <a href="#work" className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-3.5 text-background transition-colors hover:bg-signal">
-              {zh ? "精选作品" : "Selected work"}<ArrowDown size={16} />
+              {t.ctaSecondary}<ArrowDown size={16} />
             </a>
             <Link href={localePath("/about", locale)} className="inline-flex items-center gap-1 py-3 hover:text-signal">
-              {zh ? "关于我" : "About me"}<ArrowUpRight size={16} />
+              {t.ctaPrimary}<ArrowUpRight size={16} />
             </Link>
           </div>
           <div data-detail className="mt-3 flex flex-wrap items-center gap-x-1 text-muted-foreground sm:gap-x-4 md:mt-5">

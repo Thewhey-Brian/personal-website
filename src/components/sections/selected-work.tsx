@@ -83,7 +83,7 @@ export function SelectedWork({
             gets in touch, so it should not be buried in the footer. */}
         <Reveal className="mt-24 border-t border-border pt-12">
           <p className="max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
-            Working on AI for science? Let’s talk.
+            What are you working on? I’d love to hear about it.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <BookCall className="group inline-flex items-center gap-2 rounded-full bg-signal px-8 py-4 text-base font-semibold text-signal-foreground transition-opacity hover:opacity-90">

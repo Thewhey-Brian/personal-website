@@ -7,14 +7,17 @@ import "katex/dist/katex.min.css";
 import { SiteShell } from "@/components/layout/site-shell";
 import { SITE_URL } from "@/i18n/config";
 
+const title = "Xinyu Guo — AI Researcher and AI-Native Developer";
+const description = "Xinyu Guo is a postdoctoral researcher at Yale studying AI and genomics. Explore his publications, open-source tools, and creative projects.";
+const preview = ogImage({ title: "Xinyu (Brian) Guo", kicker: "xinyuguo.com", sub: "AI research at Yale · Genomics · Creative software" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Xinyu Guo — AI for Science Researcher & Builder",
+    default: title,
     template: "%s | Xinyu Guo",
   },
-  description:
-    "Xinyu (Brian) Guo: Postdoctoral Associate at Yale working on foundation models and scientific AI agents, USC Ph.D., and founder who has shipped AI apps (RallyAI, Doover) to the App Store.",
+  description,
   keywords: [
     "computational biology",
     "bioinformatics",
@@ -49,13 +52,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["zh_CN"],
     url: SITE_URL,
-    title: "Xinyu Guo - Computational Biology Researcher",
-    description:
-      "Ph.D. in Computational Biology exploring genomics, AI, and machine learning",
+    title,
+    description,
     siteName: "Xinyu Guo",
     images: [
       {
-        url: ogImage({ title: "Xinyu (Brian) Guo", kicker: "xinyuguo.com", sub: "AI for science · Yale · builder of AI products" }),
+        url: preview,
         width: 1200,
         height: 630,
         alt: "Xinyu (Brian) Guo",
@@ -64,10 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Xinyu Guo - Computational Biology Researcher",
-    description:
-      "Ph.D. in Computational Biology exploring genomics, AI, and machine learning",
-    images: [ogImage({ title: "Xinyu (Brian) Guo", kicker: "xinyuguo.com", sub: "AI for science · Yale · builder of AI products" })],
+    title,
+    description,
+    images: [preview],
   },
   robots: {
     index: true,

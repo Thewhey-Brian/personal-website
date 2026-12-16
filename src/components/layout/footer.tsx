@@ -39,8 +39,8 @@ export function Footer({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
             </Link>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {locale === "zh"
-                ? "计算生物学、机器学习，以及两者之间的地带。"
-                : "Computational biology, machine learning, and the space between them."}
+                ? "我在耶鲁大学研究 AI 与基因组学，也开发科研工具和创意软件。"
+                : "I study AI and genomics at Yale and develop tools for research and creative work."}
             </p>
           </div>
 

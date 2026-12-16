@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 import { ogMeta } from "@/lib/og";
+import { getMessages } from "@/i18n/messages";
 
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeading } from "@/components/sections/page-heading";
@@ -32,31 +33,32 @@ export const metadata: Metadata = {
   twitter: ogMeta({ title: "Get in touch", kicker: "Contact", sub: "Research collaborations · AI labs · biotech · investors" }).twitter,
 };
 
+const { contact, about } = getMessages("en");
 const CHANNELS = [
   {
     label: "Email",
     value: "xyguo1202@gmail.com",
     href: "mailto:xyguo1202@gmail.com",
     icon: Mail,
-    note: "Best for anything substantive",
+    note: contact.emailNote,
   },
   {
     label: "GitHub",
     value: "Thewhey-Brian",
     href: "https://github.com/Thewhey-Brian",
     icon: Github,
-    note: "Code and open source",
+    note: contact.githubNote,
   },
   {
     label: "LinkedIn",
     value: "xinyu-guo-5408",
     href: "https://www.linkedin.com/in/xinyu-guo-5408/",
     icon: Linkedin,
-    note: "Professional network",
+    note: contact.linkedinNote,
   },
   {
     label: "Google Scholar",
-    value: "F8JBdfEAAAAJ",
+    value: "Xinyu Guo",
     href: "https://scholar.google.com/citations?user=F8JBdfEAAAAJ&hl=en",
     icon: GraduationCap,
     note: "Papers and citations",
@@ -66,7 +68,7 @@ const CHANNELS = [
     value: "@BrianXinyu",
     href: "https://x.com/BrianXinyu",
     icon: Twitter,
-    note: "Occasional thoughts",
+    note: contact.twitterNote,
   },
 ];
 
@@ -79,7 +81,7 @@ export default function ContactPage() {
             so it can be copied without a round-trip through a button. */}
       <Reveal className="mb-14 mt-6 max-w-2xl">
         <p className="text-lg leading-[1.6] text-pretty text-muted-foreground sm:text-xl">
-          I’d love to hear about your research, an app you’re building, or a problem you’re trying to solve with AI.
+          {contact.subtitle}
         </p>
       </Reveal>
 
@@ -88,7 +90,7 @@ export default function ContactPage() {
       </Reveal>
 
       <Reveal>
-        <span className="label-mono">Channels</span>
+        <span className="label-mono">{contact.channels}</span>
       </Reveal>
 
       <ul className="mt-6 border-t border-border">
@@ -126,11 +128,10 @@ export default function ContactPage() {
         <div className="rounded-xl border border-border bg-surface p-8">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.13em] text-muted-foreground">
             <MapPin className="h-3.5 w-3.5" />
-            Los Angeles, CA
+            {about.location}
           </p>
           <p className="mt-4 max-w-xl text-lg leading-relaxed">
-            If you have an opportunity, a collaboration idea, or just want to
-            talk science, send a note — no introduction necessary.
+            If you’re writing for the first time, a few lines about what you’re working on are plenty.
           </p>
         </div>
       </Reveal>

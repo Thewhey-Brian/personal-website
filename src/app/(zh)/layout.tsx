@@ -7,14 +7,17 @@ import "katex/dist/katex.min.css";
 import { SiteShell } from "@/components/layout/site-shell";
 import { SITE_URL } from "@/i18n/config";
 
+const title = "郭昕育 Xinyu Guo — AI 研究者与 AI 原生开发者";
+const description = "郭昕育，耶鲁大学博士后研究员，研究 AI 与基因组学。这里收录了我的论文、开源工具和创意项目。";
+const preview = ogImage({ title: "郭昕育 Xinyu Guo", kicker: "xinyuguo.com", sub: "耶鲁大学 · AI 与基因组学 · 创意开发" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "郭昕育 Xinyu Guo — AI for Science 研究者与 AI 产品构建者",
+    default: title,
     template: "%s | 郭昕育 Xinyu Guo",
   },
-  description:
-    "耶鲁大学博士后研究员，研究方向为基础模型与生成式建模；南加州大学计算生物学与生物信息学博士。",
+  description,
   keywords: [
     "郭昕育",
     "Xinyu Guo",
@@ -42,13 +45,12 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     alternateLocale: ["en_US"],
     url: `${SITE_URL}/zh`,
-    title: "郭昕育 Xinyu Guo — AI for Science 研究者与 AI 产品构建者",
-    description:
-      "耶鲁大学博士后研究员，研究基础模型、基因组学与人工智能。",
+    title,
+    description,
     siteName: "郭昕育 Xinyu Guo",
     images: [
       {
-        url: ogImage({ title: "郭昕育 Xinyu Guo", kicker: "xinyuguo.com", sub: "AI for Science · 耶鲁大学 · AI 产品构建者" }),
+        url: preview,
         width: 1200,
         height: 630,
         alt: "郭昕育 Xinyu Guo",
@@ -57,10 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "郭昕育 Xinyu Guo — AI for Science 研究者与 AI 产品构建者",
-    description:
-      "耶鲁大学博士后研究员，研究基础模型、基因组学与人工智能。",
-    images: [ogImage({ title: "郭昕育 Xinyu Guo", kicker: "xinyuguo.com", sub: "AI for Science · 耶鲁大学 · AI 产品构建者" })],
+    title,
+    description,
+    images: [preview],
   },
   robots: {
     index: true,
