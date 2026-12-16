@@ -422,12 +422,12 @@ export function CareerTracks({
       className="scroll-mt-16 border-t border-border"
       aria-labelledby="tracks-title"
     >
-      <div className="container mx-auto max-w-5xl px-6 py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-24">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h2 id="tracks-title" className="label-mono !text-foreground">
+          <h2 id="tracks-title" className="text-3xl md:text-5xl">
             {zh ? "职业轨迹" : "Career tracks"}
           </h2>
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="hidden font-mono text-xs text-muted-foreground md:block">
             chr<span className="text-signal">XG</span>:{AXIS_START}–
             {Math.floor(now)}
             <span className="mx-2 text-border">|</span>
@@ -437,9 +437,29 @@ export function CareerTracks({
           </span>
         </div>
 
+        <div className="md:hidden">
+          {tracks.map(({ id }) => (
+            <details key={id} className="group border-t border-border last:border-b" open={id === "research"}>
+              <summary className="flex cursor-pointer list-none items-center gap-3 py-4 text-lg font-medium capitalize [&::-webkit-details-marker]:hidden">
+                <span className="size-2 rounded-full" style={{ background: TRACK_STYLE[id].color }} />
+                {TRACK_STYLE[id].label[locale]}
+                <span aria-hidden="true" className="ml-auto text-xl text-muted-foreground motion-safe:transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <ol className="ml-1 mb-6 border-l border-border pl-5">
+                {features.filter(f => f.track === id).sort((a, b) => b.start - a.start).map(f => (
+                  <li key={f.id} className="mb-5 last:mb-0">
+                    <p className="mb-1 font-mono text-xs text-signal">{fmt(f.start)}{f.end - f.start >= .02 && ` – ${f.end >= now - .01 ? (zh ? "至今" : "now") : fmt(f.end)}`}</p>
+                    {f.href ? <Link href={f.href} className="flex justify-between gap-2 font-medium leading-snug">{f.label}<span aria-hidden="true" className="text-muted-foreground">↗</span></Link> : f.label}
+                    <p className="mt-1 text-sm text-muted-foreground">{f.detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
         <div
           ref={scroller}
-          className="overflow-x-auto pb-2 [scrollbar-width:thin]"
+          className="hidden overflow-x-auto pb-2 [scrollbar-width:thin] md:block"
         >
           <div className="min-w-[720px]">
             {/* coordinate axis */}
@@ -679,7 +699,7 @@ export function CareerTracks({
         {/* inspector: the record under the cursor */}
         <div
           data-inspector
-          className="mt-6 border-l-2 pl-4 transition-[border-color] duration-500"
+          className="mt-6 hidden border-l-2 pl-4 transition-[border-color] duration-500 md:block"
           style={{ borderColor: TRACK_STYLE[active.track].color }}
           aria-live="polite"
         >
@@ -709,7 +729,7 @@ export function CareerTracks({
             </div>
           </div>
         </div>
-        <p className="mt-4 font-mono text-[11px] text-muted-foreground/80">
+        <p className="mt-4 hidden text-sm text-muted-foreground md:block">
           {zh
             ? "悬停或用 Tab 键查看每一段；点击打开详情。"
             : "Hover or tab through a feature to inspect it; click to open."}

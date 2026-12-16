@@ -44,15 +44,15 @@ export function PublicationCard({ publication }: { publication: Publication }) {
   ].filter(Boolean) as { label: string; href: string; icon: typeof FileText }[];
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-6 transition-colors duration-500 hover:border-signal/40 hover:bg-surface-raised">
+    <article className="group relative flex flex-col py-7 transition-colors duration-500 hover:bg-surface md:py-10 md:pr-8 md:pl-[19%]">
       {/* accent rule wiping in along the top edge on hover */}
       <span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 ease-out group-hover:scale-x-100"
       />
 
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="label-mono !text-[10px]">{publication.year}</span>
+      <div className="mb-3 flex items-center justify-between gap-3 md:absolute md:top-10 md:left-4 md:flex-col md:items-start">
+        <span className="font-display text-lg text-signal md:text-3xl">{publication.year}</span>
         {publication.featured && (
           <span className="rounded-full bg-signal-soft px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-signal">
             Featured
@@ -60,7 +60,7 @@ export function PublicationCard({ publication }: { publication: Publication }) {
         )}
       </div>
 
-      <h3 className="text-xl leading-snug">
+      <h3 className="max-w-3xl text-xl leading-snug text-pretty lg:text-2xl">
         <Link
           href={publication.url}
           className="before:absolute before:inset-0 before:z-0"

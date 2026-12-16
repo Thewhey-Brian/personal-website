@@ -13,6 +13,7 @@ import { Metadata } from "next";
 import { ogMeta } from "@/lib/og";
 
 import { Reveal } from "@/components/motion/reveal";
+import { PageHeading } from "@/components/sections/page-heading";
 import { BookingCard } from "@/components/booking/booking-card";
 
 export const metadata: Metadata = {
@@ -71,16 +72,14 @@ const CHANNELS = [
 
 export default function ContactPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-6 pb-24 pt-28 md:pt-32">
-      <h1 className="text-4xl sm:text-5xl">Get in touch</h1>
+    <div className="mx-auto max-w-4xl px-5 pb-24 pt-6 sm:px-6 md:pt-14">
+      <PageHeading title="Get in touch" />
 
       {/* A directory, not a grid of cards. Every row shows the actual address,
             so it can be copied without a round-trip through a button. */}
       <Reveal className="mb-14 mt-6 max-w-2xl">
-        <p className="text-xl leading-[1.6] text-muted-foreground">
-          Collaborations, opportunities, or a problem you&apos;re stuck on —
-          computational biology, AI, or turning a rough idea into a real
-          prototype. I&apos;d be glad to hear from you.
+        <p className="text-lg leading-[1.6] text-pretty text-muted-foreground sm:text-xl">
+          I’d love to hear about your research, an app you’re building, or a problem you’re trying to solve with AI.
         </p>
       </Reveal>
 

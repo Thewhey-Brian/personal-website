@@ -70,15 +70,15 @@ function Timeline({ entries }: { entries: readonly Entry[] }) {
 
 export default function ZhAboutPage() {
   return (
-    <div className="container mx-auto max-w-5xl px-6 pb-24 pt-28 md:pt-32">
+    <div className="mx-auto max-w-5xl px-5 pb-24 pt-10 sm:px-6 md:pt-20">
       <div className="grid gap-14 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-16">
         <Reveal>
           <div className="md:sticky md:top-24">
-            <div className="overflow-hidden rounded-xl border border-border bg-surface">
+            <div className="max-w-56 overflow-hidden rounded-xl border border-border bg-surface md:max-w-none">
               <img
                 src="/headshot.jpg"
                 alt="郭昕育 Xinyu Guo"
-                className="aspect-[4/5] h-full w-full object-cover"
+                className="aspect-square w-full object-cover motion-safe:transition-transform motion-safe:duration-1000 hover:scale-105 md:aspect-[4/5]"
               />
             </div>
 
@@ -108,7 +108,7 @@ export default function ZhAboutPage() {
         <div className="min-w-0 space-y-16">
           <Reveal>
             <section>
-              <span className="label-mono">{t.about.glance}</span>
+              <h2 className="text-3xl md:text-4xl">{t.about.glance}</h2>
               <dl className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-[7rem_1fr]">
                 {t.about.glanceList.map(([k, v]) => (
                   <div key={k} className="contents">

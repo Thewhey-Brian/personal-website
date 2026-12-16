@@ -49,7 +49,7 @@ export function ZhWorkList({ items }: { items: ZhWorkItem[] }) {
               <div className="min-w-0 flex-1">
                 <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                   {item.meta.map((m, i) => (
-                    <span key={m} className="label-mono !text-[10px]">
+                    <span key={m} className="text-xs leading-relaxed text-muted-foreground">
                       {i > 0 && <span className="mr-3 opacity-40">/</span>}
                       {m}
                     </span>

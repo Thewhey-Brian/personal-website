@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { BookingCard } from "@/components/booking/booking-card";
 import { getMessages } from "@/i18n/messages";
 import { SITE_URL } from "@/i18n/config";
+import { PageHeading } from "@/components/sections/page-heading";
 
 const t = getMessages("zh");
 
@@ -67,8 +68,8 @@ const CHANNELS = [
 
 export default function ZhContactPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-6 pb-24 pt-28 md:pt-32">
-      <h1 className="text-4xl sm:text-5xl">{t.contact.title}</h1>
+    <div className="mx-auto max-w-4xl px-5 pb-24 pt-6 sm:px-6 md:pt-14">
+      <PageHeading title={t.contact.title} />
       <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.85] text-muted-foreground">
         {t.contact.subtitle}
       </p>

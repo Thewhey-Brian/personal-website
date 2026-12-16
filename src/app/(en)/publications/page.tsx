@@ -5,6 +5,7 @@ import { allPublications } from "contentlayer/generated";
 
 import { FilterBar } from "@/components/sections/filter-bar";
 import { PublicationCard } from "@/components/publication-card";
+import { PageHeading } from "@/components/sections/page-heading";
 
 export default function PublicationsPage() {
   const [query, setQuery] = useState("");
@@ -46,13 +47,8 @@ export default function PublicationsPage() {
     );
 
   return (
-    <div className="container mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-32">
-      <header className="mb-10 flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-4xl sm:text-5xl">Publications</h1>
-        <span className="font-mono text-xs text-muted-foreground">
-          {allPublications.length} total
-        </span>
-      </header>
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-6 sm:px-6 md:pt-14">
+      <PageHeading title="Publications" count={allPublications.length} />
 
         <FilterBar
           query={query}
@@ -74,7 +70,7 @@ export default function PublicationsPage() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="divide-y divide-border border-y border-border">
             {items.map((pub) => (
               <PublicationCard key={pub.url} publication={pub} />
             ))}

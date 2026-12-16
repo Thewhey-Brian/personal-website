@@ -5,7 +5,8 @@ import { ArrowUpRight, CalendarClock } from "lucide-react";
 
 import { BookCall } from "@/components/booking/book-call";
 
-import { Reveal, RevealWords } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import { ProductShowcase } from "./product-showcase";
 import { IndexRow, type WorkItem } from "./index-row";
 
 /**
@@ -28,12 +29,12 @@ function Group({
   if (items.length === 0) return null;
 
   return (
-    <div className="mt-20 first:mt-0">
-      <Reveal className="mb-2 flex items-baseline justify-between gap-4">
-        <span className="label-mono">{eyebrow}</span>
+    <div className="mt-20 first:mt-0 md:grid md:grid-cols-[28%_1fr] md:items-start md:gap-10">
+      <Reveal className="mb-5 flex items-baseline justify-between gap-4 md:sticky md:top-28 md:flex-col">
+        <h2 className="text-2xl lg:text-3xl">{eyebrow}</h2>
         <Link
           href={viewAllHref}
-          className="link-wipe font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="link-wipe text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           {viewAllLabel}
         </Link>
@@ -60,22 +61,8 @@ export function SelectedWork({
   projects: WorkItem[];
 }) {
   return (
-    <section className="border-t border-border">
-      <div className="container mx-auto max-w-4xl px-6 py-24 md:py-32">
-        <RevealWords
-          as="h2"
-          text="Selected research and things I have built."
-          highlight={["research", "built"]}
-          className="mb-16 max-w-2xl text-4xl leading-[1.12] sm:text-5xl"
-        />
-
-        <Group
-          eyebrow="Shipped products"
-          items={products}
-          viewAllHref="/projects"
-          viewAllLabel="All projects →"
-        />
-
+    <section id="work" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-24">
         <Group
           eyebrow="Publications"
           items={publications}
@@ -83,8 +70,10 @@ export function SelectedWork({
           viewAllLabel="All publications →"
         />
 
+        <ProductShowcase items={products} />
+
         <Group
-          eyebrow="Projects"
+          eyebrow="Research projects"
           items={projects}
           viewAllHref="/projects"
           viewAllLabel="All projects →"
@@ -93,9 +82,8 @@ export function SelectedWork({
         {/* Closing invitation — the whole point of the page is that someone
             gets in touch, so it should not be buried in the footer. */}
         <Reveal className="mt-24 border-t border-border pt-12">
-          <p className="max-w-xl font-display text-3xl font-bold leading-snug sm:text-4xl">
-            Building something at the edge of AI and biology? I&apos;d like to
-            hear about it.
+          <p className="max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
+            Working on AI for science? Let’s talk.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <BookCall className="group inline-flex items-center gap-2 rounded-full bg-signal px-8 py-4 text-base font-semibold text-signal-foreground transition-opacity hover:opacity-90">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { allProjects, allPublications } from "contentlayer/generated";
 
 import { Hero } from "@/components/hero/hero";
+import { ProductShowcase } from "@/components/sections/product-showcase";
 import { CareerTracks } from "@/components/sections/career-tracks";
 import { careerFeatures, yearOf } from "@/lib/career";
 import { ZhWorkList, type ZhWorkItem } from "@/components/sections/zh-work-list";
@@ -64,27 +65,8 @@ export default function ZhHome() {
       <Hero locale="zh" />
       <CareerTracks features={careerFeatures("zh", now)} now={now} locale="zh" />
 
-      <section className="container mx-auto max-w-4xl px-6 py-24 md:py-32">
-        <p className="text-2xl leading-snug sm:text-3xl">
-          {t.home.selectedWork}
-        </p>
-
-        {products.length > 0 && (
-          <div className="mt-16">
-            <div className="mb-2 flex items-baseline justify-between gap-4">
-              <span className="label-mono">{t.home.products}</span>
-              <Link
-                href="/zh/projects"
-                className="link-wipe font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t.home.viewAll} →
-              </Link>
-            </div>
-            <ZhWorkList items={products} />
-          </div>
-        )}
-
-        <div className="mt-20">
+      <section id="work" className="mx-auto max-w-6xl scroll-mt-16 border-t border-border px-5 py-14 sm:px-6 md:py-24">
+        <div>
           <div className="mb-2 flex items-baseline justify-between gap-4">
             <span className="label-mono">{t.home.publications}</span>
             <Link
@@ -96,6 +78,8 @@ export default function ZhHome() {
           </div>
           <ZhWorkList items={publications} />
         </div>
+
+        <ProductShowcase zh items={products.map(p => ({ href: p.href, title: p.titleZh }))} />
 
         <div className="mt-20">
           <div className="mb-2 flex items-baseline justify-between gap-4">

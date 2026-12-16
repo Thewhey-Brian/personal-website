@@ -50,15 +50,15 @@ export function FilterBar({
   const hiddenCount = tags.length - visibleTags.length;
 
   return (
-    <div className="mb-12">
-      <div className="flex items-center gap-3 border-b border-border pb-3">
+    <div className="mt-6 mb-9">
+      <div className="flex items-center gap-3 border-b border-border pb-3 transition-colors focus-within:border-signal">
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
         <input
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={placeholder}
           aria-label={placeholder}
-          className="min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground/50"
+          className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground sm:text-lg"
         />
         {filtering && (
           <button
@@ -82,7 +82,7 @@ export function FilterBar({
               key={tag}
               onClick={() => onToggleTag(tag)}
               aria-pressed={active}
-              className={`rounded-full border px-3 py-1.5 font-mono text-[11px] transition-colors duration-300 ${
+              className={`min-h-9 rounded-full border px-3 py-1.5 text-xs transition-colors duration-300 ${
                 active
                   ? "border-signal bg-signal text-signal-foreground"
                   : "border-border text-muted-foreground hover:border-signal/50 hover:text-foreground"

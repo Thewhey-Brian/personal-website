@@ -4,6 +4,7 @@ import { allProjects } from "contentlayer/generated";
 import { ZhWorkList, type ZhWorkItem } from "@/components/sections/zh-work-list";
 import { getMessages } from "@/i18n/messages";
 import { SITE_URL } from "@/i18n/config";
+import { PageHeading } from "@/components/sections/page-heading";
 
 const t = getMessages("zh");
 
@@ -44,8 +45,8 @@ export default function ZhProjectsPage() {
     });
 
   return (
-    <div className="container mx-auto max-w-4xl px-6 pb-24 pt-28 md:pt-32">
-      <h1 className="text-4xl sm:text-5xl">{t.projects.title}</h1>
+    <div className="mx-auto max-w-4xl px-5 pb-24 pt-6 sm:px-6 md:pt-14">
+      <PageHeading title={t.projects.title} />
       <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground">
         {t.projects.subtitle}
       </p>

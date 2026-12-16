@@ -29,7 +29,7 @@ export function IndexRow({ item, index }: { item: WorkItem; index: number }) {
     <li>
       <Link
         href={item.href}
-        className="group relative block border-t border-border py-7 transition-colors duration-500 hover:bg-signal-soft"
+        className="group relative block border-t border-border py-6 transition-colors duration-500 hover:bg-signal-soft focus-visible:bg-signal-soft md:py-8"
       >
         {/* accent rule that wipes in along the top edge on hover */}
         <span
@@ -37,14 +37,14 @@ export function IndexRow({ item, index }: { item: WorkItem; index: number }) {
           className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-500 ease-out group-hover:scale-x-100"
         />
 
-        <div className="flex items-baseline gap-5 px-1 sm:gap-8 sm:px-3">
-          <span className="font-mono text-xs tabular-nums text-muted-foreground/70">
+        <div className="flex items-baseline gap-3 sm:gap-5 sm:px-3">
+          <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:block">
             {String(index + 1).padStart(2, "0")}
           </span>
 
           <div className="min-w-0 flex-1">
             {/* translate-x on hover gives the row a direction of travel */}
-            <h3 className="text-xl leading-snug transition-transform duration-500 ease-out group-hover:translate-x-1.5 sm:text-2xl">
+            <h3 className="text-lg leading-snug font-semibold tracking-tight text-pretty motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:translate-x-1.5 sm:text-[1.375rem]">
               {item.title}
             </h3>
 
@@ -57,7 +57,7 @@ export function IndexRow({ item, index }: { item: WorkItem; index: number }) {
             {item.meta.length > 0 && (
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                 {item.meta.map((m, i) => (
-                  <span key={i} className="label-mono !text-[10px]">
+                  <span key={i} className="text-xs leading-relaxed text-muted-foreground">
                     {i > 0 && <span className="mr-3 opacity-40">/</span>}
                     {m}
                   </span>
@@ -66,7 +66,7 @@ export function IndexRow({ item, index }: { item: WorkItem; index: number }) {
             )}
           </div>
 
-          <ArrowUpRight className="h-5 w-5 shrink-0 -translate-x-1 translate-y-1 text-muted-foreground opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-signal group-hover:opacity-100" />
+          <ArrowUpRight className="size-5 shrink-0 -translate-x-1 translate-y-1 text-muted-foreground transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-signal" />
         </div>
       </Link>
     </li>

@@ -223,6 +223,10 @@
   }
 }
 
+@keyframes trace {
+  to { stroke-dashoffset: -36; }
+}
+
 @layer components {
   /* Navigation tabs and the booking pill. */
   .font-nav {
@@ -304,8 +308,13 @@
     overflow: hidden;
     display: block;
   }
+  /* Give the moving line room for descenders without shifting the next line. */
+  .reveal-mask:has(> [data-reveal-line]) {
+    margin-block: -.1em -.24em;
+  }
   [data-reveal-line] {
     display: block;
+    padding-block: .1em .24em;
     will-change: transform;
   }
 }

@@ -5,6 +5,7 @@ import { allProjects } from "contentlayer/generated";
 
 import { FilterBar } from "@/components/sections/filter-bar";
 import { ProjectCard } from "@/components/project-card";
+import { PageHeading } from "@/components/sections/page-heading";
 
 const STATUS_ORDER: Record<string, number> = {
   "in-progress": 0,
@@ -74,13 +75,8 @@ export default function ProjectsPage() {
     );
 
   return (
-    <div className="container mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-32">
-      <header className="mb-10 flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="text-4xl sm:text-5xl">Projects</h1>
-        <span className="font-mono text-xs text-muted-foreground">
-          {allProjects.length} total
-        </span>
-      </header>
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-6 sm:px-6 md:pt-14">
+      <PageHeading title="Projects" count={allProjects.length} />
 
         <FilterBar
           query={query}

@@ -191,12 +191,17 @@ export default function ParticleNetwork({
     };
 
     resize();
-    rafRef.current = requestAnimationFrame(draw);
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (entry.isIntersecting) rafRef.current = requestAnimationFrame(draw);
+    });
+    visibility.observe(canvas);
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
 
     return () => {
+      visibility.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
